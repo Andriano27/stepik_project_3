@@ -219,3 +219,133 @@ print(count)
 numbers = (2, 3, 5, 7, -11, 13, 17, 19, 23, 29, 31, -6, 41, 43, 47, 53, 59, 61, -96, 71, 1000, -1)
 x = 1
 print([x := x * i for i in numbers][-1])
+
+
+# Вам доступна строка data. Напишите программу, которая выводит кортеж, состоящий из символов строки data.
+data = 'Python для продвинутых!'
+data_tuple = tuple(data)
+print(data_tuple)
+
+
+# Вам доступен кортеж numbers. Напишите программу, которая выводит список, содержащий средние
+# арифметические значения чисел каждого вложенного кортежа в заданном кортеже кортежей numbers.
+numbers = ((10, 10, 10, 12), (30, 45, 56, 45), (81, 80, 39, 32), (1, 2, 3, 4), (90, 10))
+result = []
+for i in numbers:
+    result.append(list(i))
+averages = []
+for j in result:
+    averages.append(sum(j)/len(j))
+print(averages)
+
+
+numbers = ((10, 10, 10, 12), (30, 45, 56, 45), (81, 80, 39, 32), (1, 2, 3, 4), (90, 10))
+result = [list(i) for i in numbers]
+averages = [sum(j)/len(j) for j in result]
+print(averages)
+
+
+numbers = ((10, 10, 10, 12), (30, 45, 56, 45), (81, 80, 39, 32), (1, 2, 3, 4), (90, 10))
+result = [list(i) for i in numbers]
+for idx in range(len(result)):
+    result[idx] = sum(result[idx] / len(result[idx]))
+print(result)
+
+
+numbers = ((10, 10, 10, 12), (30, 45, 56, 45), (81, 80, 39, 32), (1, 2, 3, 4), (90, 10))
+print([sum(i) / len(i) for i in numbers])
+
+
+average_values = [sum(tup) / len(tup) for tup in numbers]
+print(average_values)
+
+
+# Уравнение параболы имеет вид y = ax*2+bx+c, где a ≠ 0. Напишите программу, которая по введенным значениям
+# a, b, c определяет и выводит вершину параболы. На вход программе подаются три целых числа, каждое на
+# отдельной строке. Программа должна вывести координаты вершины параболы. Координаты вершины параболы
+# y=ax*2+bx+c имеют вид (−b/2a;4ac−b*2/4a)
+a = int(input())
+b = int(input())
+c = int(input())
+x = -b / (2 * a)
+y = (4 * a * c - b ** 2) / (4 * a)
+print((x, y))
+
+
+a, b, c = [int(input()) for _ in range(3)]
+x0 = -b / (2 * a)
+y0 = (4 * a * c - b**2) / (4 * a)
+vertex = (x0, y0)
+print(vertex)
+
+
+def parabola_vertex(a, b, c):
+    x = -(b / (2 * a))
+    y = (4 * a * c - b**2) / (4 * a)
+    return x, y
+print(parabola_vertex(int(input()), int(input()), int(input())))
+
+
+a, b, c = int(input()),  int(input()),  int(input())
+print((-b / (2 * a), (4 * a * c - b * b) / (4 * a)))
+
+# Напишите программу, которая выводит список хорошистов и отличников в классе. На вход программе
+# подается натуральное число n, далее следует n строк с фамилией школьника и его оценкой на каждой из них.
+# Программа должна вывести сначала все введённые строки с фамилиями и оценками учеников в том же порядке.
+# Затем следует пустая строка, а затем выводятся строки с фамилиями и оценками хорошистов и отличников
+# (в том же порядке). Оценка ученика – это натуральное число от 1 до 5. Гарантируется, что в классе есть
+# хотя бы один хорошист (обладатель оценки 4) или отличник (получивший 5).
+n = int(input())
+num = []
+for i in range(n):
+    string = input()
+    num.append(string)
+print(*num, sep='\n')
+print()
+a = [tuple(string.split()) for string in num]  # tuple(string.split()) делит каждую строку ввода по пробелу,
+# превращая 'Архипов 5'в кортеж 'Архипов', '5'.
+num2 = []
+for i in a:
+    if i[1] in ('4', '5'):  # проверяет второй по индексу элемент кортежа
+        num2.append(' '.join(i))  # склеивает кортеж обратно через пробел с добавлением в список
+print(*num2, sep='\n')
+
+
+students = [tuple(input().split()) for _ in range(int(input()))]
+for student in students:
+    print(*student)
+print()
+for name, grade in students:
+    if int(grade) > 3:
+        print(name, grade)
+
+
+s = []
+for i in range(int(input())):
+    s.append(tuple(input().split()))
+    print(*s[i])
+print()
+for m in s:
+    if m[1] in '45':
+        print(*m)
+
+
+n = int(input())
+pupil = tuple(input().split() for _ in range(n))
+[print(*i) for i in pupil]
+print()
+[print(*i) for i in pupil if int(i[1]) > 3]
+
+
+n = int(input())
+s =[]
+for i in range(n):
+    s += [input().split()]
+for c in s:
+    print(*c)
+print()
+for c in s:
+    if c[1] in '45':
+        print(*c)
+
+
