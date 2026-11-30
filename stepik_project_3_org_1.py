@@ -349,3 +349,71 @@ for c in s:
         print(*c)
 
 
+txt = 'BeeGeek'
+lst = ['red', 'green', 'blue', 'cyan']
+tpl1 = (*txt,)
+tpl2 = (*lst,)
+print(f'tpl1 = {tpl1}')
+print(f'tpl2 = {tpl2}')
+# на выводе:
+# tpl1 = ('B', 'e', 'e', 'G', 'e', 'e', 'k')
+# tpl2 = ('red', 'green', 'blue', 'cyan')
+
+
+# Напишите программу, которая считывает натуральное число n и выводит первые n чисел последовательности
+# Трибоначчи. На вход программе подается натуральное число n(n≤100) – количество членов последовательности.
+# Программа должна вывести члены последовательности Трибоначчи, отделенные символом пробела.
+# Последовательность Трибоначчи – последовательность натуральных чисел, где каждое последующее число
+# является суммой трех предыдущих.
+n = int(input())
+f1, f2, f3 = 1, 1, 1
+for i in range(n):
+    print(f1, end=' ')
+    f1, f2, f3 = f2, f3, f1 + f2 + f3  # число f1 принимает значение f2, число f2 принимает значение f3,
+    # число f3 принимает значение f1 + f2 + f3. Каждый раз печатаем новое значение f1, по количеству
+    # заданных символов Трибоначчи в последовательности range.
+
+
+n = int(input())
+t1 = t2 = t3 = 1
+for _ in range(n):
+    print(t1, end=' ')
+    t1, t2, t3 = t2, t3, t1 + t2 + t3
+
+
+n = int(input())
+lst = [1, 1, 1]
+for i in range(n-3):
+    lst.append(sum(lst[-3:]))
+print(*lst[:n])
+
+
+n = int(input())
+f1, f2, f3 = 1, 1, 1
+if n == 1:
+    print(f1)
+elif n == 2:
+    print(f1, f2, sep=' ')
+elif n > 2:
+    print(f1, f2, end=' ')
+    for i in range(n - 2):
+        print(f3, end=' ')
+        f1, f2, f3 = f2, f3, f1 + f2 + f3
+
+
+def dofigacci(n, lensum):
+    ntuple = (1,) * lensum
+    for _ in range(min(lensum, n)):
+        print(1, end=' ')
+    for _ in range(n - lensum):
+        ntuple = *ntuple[1:], sum(ntuple)
+        print(ntuple[-1], end=' ')
+n = int(input())
+dofigacci(n, 3)
+
+
+tt = (1, 1, 1)
+n = int(input())
+for i in range(3, n):
+  tt += (sum(tt[i-3:i]),)
+print(*tt[:n])
